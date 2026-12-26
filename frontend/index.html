@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Neehatech Vegetables</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/shop.js" defer></script>
+</head>
+<body>
+    <header class="site-header"><a href="/">Neehatech Vegetables</a></header>
+    <main>
+        <section class="heading">
+            <h1>Shop vegetables</h1>
+            <p>Choose a quantity in kilograms and add vegetables to your cart.</p>
+        </section>
+        <p id="message" role="status">Loading vegetables…</p>
+        <div id="shop" class="shop-layout" hidden>
+            <section id="products" class="products" aria-label="Vegetables"></section>
+            <aside class="basket" aria-labelledby="basket-title">
+                <h2 id="basket-title">Your cart</h2>
+                <p id="empty-cart">Your cart is empty.</p>
+                <ul id="cart-lines" class="cart-lines" aria-label="Vegetables in your cart"></ul>
+                <div class="total">
+                    <label for="basket-total">Estimated total</label>
+                    <output id="basket-total" aria-live="polite">₹0</output>
+                </div>
+                <button id="place-order" class="button" type="button" disabled>Buy</button>
+                <p>No payment is collected.</p>
+            </aside>
+        </div>
+        <section id="receipt" class="receipt" hidden aria-labelledby="receipt-title">
+            <h2 id="receipt-title" tabindex="-1">Order saved</h2>
+            <p>Order number <code id="order-id"></code></p>
+            <table>
+                <thead><tr><th scope="col">Vegetable</th><th scope="col">Quantity</th><th scope="col">Subtotal</th></tr></thead>
+                <tbody id="order-lines"></tbody>
+                <tfoot><tr><th scope="row" colspan="2">Total</th><td id="order-total"></td></tr></tfoot>
+            </table>
+            <a class="button" href="/">Start another order</a>
+        </section>
+    </main>
+    <template id="product-card">
+        <article class="product">
+            <div class="product-icon" aria-hidden="true"></div>
+            <h2></h2>
+            <p class="price"></p>
+            <label>Quantity (kg)</label>
+            <input type="number" min="1" max="20" step="1" value="1" required>
+            <button class="button add-to-cart" type="button">Add to cart</button>
+        </article>
+    </template>
+</body>
+</html>
