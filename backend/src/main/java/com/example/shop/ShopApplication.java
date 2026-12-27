@@ -1,4 +1,3 @@
-//Adding this comment to check github webhooks
 package com.example.shop;
 
 import org.springframework.boot.SpringApplication;
