@@ -1,4 +1,3 @@
-//Adding new comment to check github webook
 package com.example.shop;
 
 import java.util.List;
